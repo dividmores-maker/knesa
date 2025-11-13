@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم الكنيسة</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+<style>
+body { font-family:'Cairo',sans-serif; background:#F6F3EE; color:#2B2B2B; padding:20px; text-align:center; }
+h1 { color:#C8A951; }
+input, textarea, select { padding:10px; margin:5px 0; width:80%; border-radius:8px; border:1px solid #C8A951; }
+button { padding:10px 20px; background:#C8A951; color:#2B2B2B; border:none; border-radius:10px; font-weight:700; cursor:pointer; transition:0.3s; margin-top:10px; }
+button:hover { background:#7A6C4D; color:#fff; }
+.section { margin-bottom:50px; }
+</style>
+</head>
+<body>
+
+<h1>لوحة التحكم - إضافة محتوى جديد</h1>
+
+<div class="section">
+  <label>اختر القسم:</label><br>
+  <select id="section">
+    <option value="news">الأخبار</option>
+    <option value="masses">القداسات</option>
+    <option value="sermons">العظات</option>
+    <option value="services">الخدمات</option>
+    <option value="gallery">معرض الصور</option>
+  </select><br>
+
+  <input type="text" id="title" placeholder="عنوان المحتوى"><br>
+  <textarea id="description" placeholder="وصف المحتوى" rows="4"></textarea><br>
+  <input type="file" id="images" multiple><br>
+
+  <button onclick="uploadContent()">إضافة المحتوى</button>
+</div>
+
+<script>
+// إعداد Firebase
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "XXXX",
+  appId: "XXXX"
+};
+firebase.initializeApp(firebaseConfig);
+const storage = firebase.storage();
+const db = firebase.firestore();
+
+async function uploadContent(){
+  const section = document.getElementById('section').value;
+  const title = document.getElementById('title').value;
+  const desc = document.getElementById('description').value;
+  const files = document.getElementById('images').files;
+
+  if(!title || !desc){ alert("اكمل كل البيانات!"); return; }
+
+  const imageUrls = [];
+  if(files.length>0){
+    for(let file of files){
+      const storageRef = storage.ref().child(`${section}/${Date.now()}_${file.name}`);
+      await storageRef.put(file);
+      const url = await storageRef.getDownloadURL();
+      imageUrls.push(url);
+    }
+  }
+
+  await db.collection(section).add({
+    title,
+    description: desc,
+    images: imageUrls,
+    timestamp: Date.now()
+  });
+
+  alert("تم إضافة المحتوى بنجاح!");
+  document.getElementById('title').value = '';
+  document.getElementById('description').value = '';
+  document.getElementById('images').value = '';
+}
+</script>
+
+</body>
+</html>
