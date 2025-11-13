@@ -1,50 +1,618 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آخر الأخبار</title>
-<style>
-body { font-family: 'Cairo', sans-serif; margin:0; background:#F6F3EE; color:#2B2B2B; text-align:center; }
-header { background:#2B2B2B; color:#fff; padding:20px 5%; box-shadow:0 4px 15px rgba(0,0,0,0.3); }
-header h1 { color:#C8A951; font-weight:700; font-size:24px; margin:0; }
-nav a { color:#fff; margin:0 10px; text-decoration:none; font-weight:600; }
-nav a:hover { color:#C8A951; }
-.section { padding:50px 10%; }
-.cards { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; }
-.card { background:#fff; border-radius:12px; padding:15px; width:300px; box-shadow:0 4px 15px rgba(0,0,0,0.15); transition:0.3s; }
-.card:hover { transform:translateY(-5px); box-shadow:0 8px 25px rgba(0,0,0,0.2); }
-.card h3 { color:#C8A951; margin-bottom:10px; }
-.card p { font-size:15px; }
-footer { background:#2B2B2B; color:#fff; padding:25px; margin-top:50px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأخبار - كنيسة مارجرجس بالكابلات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: 'Cairo', sans-serif; 
+      background: #F6F3EE; 
+      color: #2B2B2B;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header { 
+      background: linear-gradient(135deg, #2B2B2B 0%, #3d3d3d 100%);
+      color: #fff; 
+      padding: 25px 5%; 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    header h1 { 
+      color: #C8A951; 
+      font-weight: 700; 
+      font-size: 28px; 
+      margin-bottom: 15px;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    nav { 
+      display: flex; 
+      justify-content: center; 
+      flex-wrap: wrap; 
+      gap: 15px; 
+    }
+    nav a { 
+      color: #fff; 
+      text-decoration: none; 
+      font-weight: 600; 
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    nav a:hover, nav a.active { 
+      background: #C8A951; 
+      color: #2B2B2B;
+      transform: translateY(-2px);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 60px 8%;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .page-header h2 {
+      color: #2B2B2B;
+      font-size: 36px;
+      margin-bottom: 15px;
+      border-bottom: 4px solid #C8A951;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+    .page-header p {
+      color: #666;
+      font-size: 18px;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+
+    /* News Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    /* Featured News */
+    .featured-news {
+      grid-column: 1 / -1;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-bottom: 20px;
+    }
+    .featured-news .news-media {
+      height: 100%;
+      min-height: 400px;
+    }
+    .featured-news .news-content {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .featured-badge {
+      background: #C8A951;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      align-self: flex-start;
+    }
+
+    /* News Card */
+    .news-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .news-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    }
+    
+    .news-media {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, #C8A951 0%, #a08840 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .news-media img, .news-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .news-card:hover .news-media img,
+    .news-card:hover .news-media video {
+      transform: scale(1.1);
+    }
+    .news-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(200, 169, 81, 0.95);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    
+    .news-content {
+      padding: 25px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .news-card h3 {
+      color: #C8A951;
+      font-size: 20px;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+    .featured-news h3 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+    .news-card p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+    .featured-news p {
+      font-size: 18px;
+      line-height: 1.9;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 2px solid #f0f0f0;
+      font-size: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .news-date {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #888;
+    }
+    .news-time {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #C8A951;
+      font-weight: 600;
+    }
+    .read-more {
+      display: inline-block;
+      background: #C8A951;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-top: 15px;
+      align-self: flex-start;
+    }
+    .read-more:hover {
+      background: #7A6C4D;
+      transform: translateX(-5px);
+    }
+
+    /* Loading & Empty States */
+    .loading {
+      text-align: center;
+      padding: 80px 20px;
+      font-size: 20px;
+      color: #888;
+      grid-column: 1 / -1;
+    }
+    .loading-spinner {
+      font-size: 50px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: #999;
+      grid-column: 1 / -1;
+    }
+    .empty-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+    .empty-state h3 {
+      font-size: 24px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    /* Firebase Status */
+    .firebase-status {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.8);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      z-index: 9999;
+      display: none;
+    }
+    .firebase-status.show { display: block; }
+    .firebase-status.connected { background: #28a745; }
+    .firebase-status.error { background: #dc3545; }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #2B2B2B 0%, #1a1a1a 100%);
+      color: #fff;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+      margin-top: auto;
+    }
+    footer p {
+      margin-bottom: 15px;
+      opacity: 0.9;
+    }
+    .admin-link {
+      display: inline-block;
+      background: #C8A951;
+      color: #2B2B2B;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .admin-link:hover {
+      background: #7A6C4D;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 { font-size: 22px; }
+      .page-header h2 { font-size: 28px; }
+      main { padding: 40px 5%; }
+      .news-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .featured-news {
+        grid-template-columns: 1fr;
+      }
+      .featured-news .news-media {
+        min-height: 250px;
+      }
+      .featured-news .news-content {
+        padding: 25px;
+      }
+      .featured-news h3 {
+        font-size: 24px;
+      }
+      .featured-news p {
+        font-size: 16px;
+      }
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
 </head>
 <body>
 
+<div class="firebase-status" id="firebaseStatus">🔄 جاري الاتصال...</div>
+
 <header>
-  <h1>آخر الأخبار</h1>
-  <nav>
-    <a href="index.html">الرئيسية</a>
-  </nav>
+  <div class="container">
+    <h1>⛪ كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات</h1>
+    <nav>
+      <a href="index.html">🏠 الرئيسية</a>
+      <a href="news.html" class="active">📰 الأخبار</a>
+      <a href="about.html">ℹ️ عن الكنيسة</a>
+      <a href="masses.html">🕊️ القداسات</a>
+      <a href="sermons.html">📖 العظات</a>
+      <a href="gallery.html">📸 معرض الصور</a>
+      <a href="contact.html">📞 تواصل معنا</a>
+    </nav>
+  </div>
 </header>
 
-<section class="section">
-  <div class="cards">
-    <div class="card">
-      <h3>خبر 1</h3>
-      <p>تفاصيل كاملة عن الخبر الأول تظهر هنا مع جميع المعلومات والوصف.</p>
-    </div>
-    <div class="card">
-      <h3>خبر 2</h3>
-      <p>تفاصيل الخبر الثاني مع جميع الصور والنصوص المتعلقة به.</p>
-    </div>
-    <!-- أضف المزيد من الأخبار هنا -->
+<main>
+  <div class="page-header">
+    <h2>📰 آخر الأخبار والفعاليات</h2>
+    <p>تابع أحدث الأخبار والفعاليات والأنشطة في كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات</p>
   </div>
-</section>
+
+  <div class="news-grid" id="newsContainer">
+    <div class="loading">
+      <div class="loading-spinner">⏳</div>
+      <p>جاري تحميل الأخبار...</p>
+    </div>
+  </div>
+</main>
 
 <footer>
-  <p>© 2025 كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات</p>
+  <p>© 2025 كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات • جميع الحقوق محفوظة</p>
+  <a href="#" onclick="checkAdminAccess(event)" class="admin-link">🔐 لوحة التحكم</a>
 </footer>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getFirestore, collection, getDocs, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+ const firebaseConfig = {
+    apiKey: "AIzaSyCHpkIlf8A13cL6TLggr7-3u8FM-PxzfSY",
+    authDomain: "activitiescommittee-5b22c.firebaseapp.com",
+    projectId: "activitiescommittee-5b22c",
+    storageBucket: "activitiescommittee-5b22c.firebasestorage.app",
+    messagingSenderId: "378991885059",
+    appId: "1:378991885059:web:d8db039a6fc569fffb8736"
+  };
+
+let app, db, isFirebaseConnected = false;
+
+try {
+  app = initializeApp(firebaseConfig);
+  db = getFirestore(app);
+  isFirebaseConnected = true;
+  showFirebaseStatus('✅ متصل بـ Firebase', 'connected');
+} catch (error) {
+  console.error('❌ خطأ في الاتصال:', error);
+  showFirebaseStatus('❌ خطأ في الاتصال', 'error');
+}
+
+function showFirebaseStatus(message, type) {
+  const status = document.getElementById('firebaseStatus');
+  status.textContent = message;
+  status.className = `firebase-status show ${type}`;
+  setTimeout(() => status.classList.remove('show'), 3000);
+}
+
+async function loadNews() {
+  const container = document.getElementById('newsContainer');
+
+  try {
+    let news = [];
+
+    if (isFirebaseConnected) {
+      const q = query(collection(db, 'news'), orderBy('createdAt', 'desc'));
+      const snapshot = await getDocs(q);
+      news = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    } else {
+      news = getMockNews();
+    }
+
+    if (news.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">📰</div>
+          <h3>لا توجد أخبار حالياً</h3>
+          <p>سيتم إضافة الأخبار قريباً</p>
+        </div>
+      `;
+    } else {
+      // الخبر الأول يكون مميز (Featured)
+      const featuredNews = news[0];
+      const regularNews = news.slice(1);
+      
+      container.innerHTML = `
+        ${renderFeaturedNews(featuredNews)}
+        ${regularNews.map(item => renderNewsCard(item)).join('')}
+      `;
+    }
+  } catch (error) {
+    console.error('❌ خطأ في التحميل:', error);
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">⚠️</div>
+        <h3>حدث خطأ في تحميل البيانات</h3>
+        <p>يرجى المحاولة مرة أخرى</p>
+      </div>
+    `;
+  }
+}
+
+function renderFeaturedNews(news) {
+  const hasMedia = news.mediaUrls && news.mediaUrls.length > 0;
+  const mediaUrl = hasMedia ? news.mediaUrls[0] : 'https://via.placeholder.com/800x600/C8A951/FFFFFF?text=News';
+  const isVideo = mediaUrl && (mediaUrl.includes('.mp4') || mediaUrl.includes('.webm') || mediaUrl.includes('video'));
+
+  return `
+    <div class="featured-news">
+      <div class="news-media">
+        ${isVideo ? 
+          `<video src="${mediaUrl}" controls></video>` :
+          `<img src="${mediaUrl}" alt="${news.title}" loading="lazy">`
+        }
+      </div>
+      <div class="news-content">
+        <span class="featured-badge">⭐ خبر مميز</span>
+        <h3>${news.title}</h3>
+        <p>${news.description || 'لا يوجد وصف'}</p>
+        <div class="news-meta">
+          <span class="news-date">
+            📅 ${formatDate(news.createdAt)}
+          </span>
+          <span class="news-time">
+            🕐 ${getTimeAgo(news.createdAt)}
+          </span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderNewsCard(news) {
+  const hasMedia = news.mediaUrls && news.mediaUrls.length > 0;
+  const mediaUrl = hasMedia ? news.mediaUrls[0] : 'https://via.placeholder.com/400x300/C8A951/FFFFFF?text=News';
+  const isVideo = mediaUrl && (mediaUrl.includes('.mp4') || mediaUrl.includes('.webm') || mediaUrl.includes('video'));
+
+  return `
+    <div class="news-card">
+      <div class="news-media">
+        ${isVideo ? 
+          `<video src="${mediaUrl}" controls></video>` :
+          `<img src="${mediaUrl}" alt="${news.title}" loading="lazy">`
+        }
+        <span class="news-badge">جديد</span>
+      </div>
+      <div class="news-content">
+        <h3>${news.title}</h3>
+        <p>${truncateText(news.description || 'لا يوجد وصف', 150)}</p>
+        <div class="news-meta">
+          <span class="news-date">
+            📅 ${formatDate(news.createdAt)}
+          </span>
+          <span class="news-time">
+            🕐 ${getTimeAgo(news.createdAt)}
+          </span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function getMockNews() {
+  const now = new Date();
+  return [
+    {
+      id: '1',
+      title: 'الاحتفال بعيد القيامة المجيد 2025',
+      description: 'تدعوكم الكنيسة للاحتفال بعيد القيامة المجيد يوم الأحد الموافق 20 أبريل 2025. سيبدأ القداس الإلهي في تمام الساعة السادسة صباحاً. ندعو الجميع للحضور والمشاركة في هذا العيد المبارك.',
+      mediaUrls: ['https://via.placeholder.com/800x600/C8A951/FFFFFF?text=Easter+2025'],
+      createdAt: new Date(now.getTime() - 2 * 60 * 60 * 1000).toISOString()
+    },
+    {
+      id: '2',
+      title: 'افتتاح دورة جديدة لمدارس الأحد',
+      description: 'يسر الكنيسة أن تعلن عن افتتاح دورة جديدة لمدارس الأحد لجميع الأعمار. التسجيل متاح الآن.',
+      mediaUrls: ['https://via.placeholder.com/600x400/7A6C4D/FFFFFF?text=Sunday+School'],
+      createdAt: new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString()
+    },
+    {
+      id: '3',
+      title: 'رحلة روحية للأديرة',
+      description: 'رحلة روحية لزيارة الأديرة بوادي النطرون يوم السبت القادم. للاستفسار والتسجيل يرجى الاتصال بالكنيسة.',
+      createdAt: new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString()
+    },
+    {
+      id: '4',
+      title: 'محاضرة روحية عن الصوم المقدس',
+      description: 'محاضرة روحية عن أهمية الصوم في حياة المؤمن يلقيها أبونا يوسف يوم الأربعاء القادم.',
+      createdAt: new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString()
+    },
+    {
+      id: '5',
+      title: 'اجتماع خدمة الشباب',
+      description: 'اجتماع خدمة الشباب الأسبوعي كل يوم جمعة في تمام الساعة السابعة مساءً.',
+      createdAt: new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString()
+    },
+    {
+      id: '6',
+      title: 'توزيع المعونات على المحتاجين',
+      description: 'بمناسبة الأعياد ستقوم الكنيسة بتوزيع المعونات على الأسر المحتاجة. للتبرع أو الاستفسار يرجى الاتصال.',
+      createdAt: new Date(now.getTime() - 10 * 24 * 60 * 60 * 1000).toISOString()
+    }
+  ];
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const date = typeof dateStr === 'string' ? new Date(dateStr) : dateStr.toDate();
+  return date.toLocaleDateString('ar-EG', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+}
+
+function getTimeAgo(dateStr) {
+  if (!dateStr) return '';
+  const date = typeof dateStr === 'string' ? new Date(dateStr) : dateStr.toDate();
+  const now = new Date();
+  const diffMs = now - date;
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMs / 3600000);
+  const diffDays = Math.floor(diffMs / 86400000);
+
+  if (diffMins < 60) return `منذ ${diffMins} دقيقة`;
+  if (diffHours < 24) return `منذ ${diffHours} ساعة`;
+  if (diffDays < 7) return `منذ ${diffDays} يوم`;
+  return formatDate(dateStr);
+}
+
+function truncateText(text, maxLength) {
+  if (text.length <= maxLength) return text;
+  return text.substring(0, maxLength) + '...';
+}
+
+window.checkAdminAccess = function(event) {
+  event.preventDefault();
+  const password = prompt("🔐 ادخل كلمة المرور:");
+  if (password === "12345") {
+    window.location.href = "dashboard.html";
+  } else if (password !== null) {
+    alert("❌ كلمة المرور خاطئة!");
+  }
+};
+
+window.addEventListener('DOMContentLoaded', loadNews);
+setInterval(loadNews, 5 * 60 * 1000);
+</script>
 
 </body>
 </html>

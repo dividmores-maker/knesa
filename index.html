@@ -4,112 +4,680 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-body { font-family: 'Cairo', sans-serif; margin:0; background:#F6F3EE; color:#2B2B2B; text-align:center; }
-header { background:#2B2B2B; color:#fff; padding:20px 5%; box-shadow:0 4px 15px rgba(0,0,0,0.3); }
-header h1 { color:#C8A951; font-weight:700; font-size:24px; margin:0; }
-nav a { color:#fff; margin:0 10px; text-decoration:none; font-weight:600; }
-nav a:hover { color:#C8A951; }
-.section { padding:50px 10%; }
-.section h2 { color:#2B2B2B; font-size:28px; margin-bottom:20px; border-bottom:3px solid #C8A951; display:inline-block; padding-bottom:5px; }
-.cards { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; }
-.card { background:#fff; border-radius:12px; padding:15px; width:250px; box-shadow:0 4px 15px rgba(0,0,0,0.15); transition:0.3s; }
-.card:hover { transform:translateY(-5px); box-shadow:0 8px 25px rgba(0,0,0,0.2); }
-.card h3 { color:#C8A951; margin-bottom:10px; }
-.card p { font-size:15px; }
-.view-more { display:inline-block; margin-top:10px; padding:10px 20px; background:#C8A951; color:#2B2B2B; border-radius:10px; text-decoration:none; font-weight:700; transition:0.3s; }
-.view-more:hover { background:#7A6C4D; color:#fff; transform:translateY(-2px); }
-#admin-btn { margin:30px 0; background:#C8A951; color:#2B2B2B; border:none; padding:12px 25px; border-radius:12px; font-weight:700; cursor:pointer; transition:all 0.3s; }
-#admin-btn:hover { background:#7A6C4D; color:#fff; transform:translateY(-3px); }
-footer { background:#2B2B2B; color:#fff; padding:25px; margin-top:50px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+  font-family: 'Cairo', sans-serif; 
+  background: #F6F3EE; 
+  color: #2B2B2B;
+}
+
+/* Header */
+header { 
+  background: linear-gradient(135deg, #2B2B2B 0%, #3d3d3d 100%);
+  color: #fff; 
+  padding: 25px 5%; 
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  text-align: center;
+}
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.logo-container {
+  flex-shrink: 0;
+}
+.logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+.logo:hover {
+  transform: scale(1.05);
+}
+.logo-placeholder {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #C8A951 0%, #a08840 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.header-center {
+  flex: 1;
+  text-align: center;
+}
+header h1 { 
+  color: #C8A951; 
+  font-weight: 700; 
+  font-size: 28px; 
+  margin: 0 0 15px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+nav { 
+  display: flex; 
+  justify-content: center; 
+  flex-wrap: wrap; 
+  gap: 15px; 
+}
+nav a { 
+  color: #fff; 
+  text-decoration: none; 
+  font-weight: 600; 
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+nav a:hover { 
+  background: #C8A951; 
+  color: #2B2B2B;
+  transform: translateY(-2px);
+}
+
+/* Sections */
+.section { 
+  padding: 60px 8%; 
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+}
+.section h2 { 
+  color: #2B2B2B; 
+  font-size: 32px; 
+  margin-bottom: 35px; 
+  border-bottom: 4px solid #C8A951; 
+  display: inline-block; 
+  padding-bottom: 8px;
+}
+
+/* Cards */
+.cards { 
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+.card { 
+  background: #fff; 
+  border-radius: 15px; 
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12); 
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+.card:hover { 
+  transform: translateY(-8px); 
+  box-shadow: 0 12px 35px rgba(0,0,0,0.2); 
+}
+.card-media {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #C8A951 0%, #a08840 100%);
+  display: block;
+}
+.card-placeholder {
+  width: 100%;
+  height: 240px;
+  background: linear-gradient(135deg, #C8A951 0%, #a08840 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  color: rgba(255,255,255,0.5);
+}
+.card-content {
+  padding: 25px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card h3 { 
+  color: #C8A951; 
+  margin-bottom: 15px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card p { 
+  font-size: 15px; 
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  flex-grow: 1;
+}
+.card-date {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.card-footer {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.view-details { 
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px; 
+  background: #C8A951; 
+  color: #2B2B2B; 
+  border-radius: 8px; 
+  text-decoration: none; 
+  font-weight: 700; 
+  font-size: 14px;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+}
+.view-details:hover { 
+  background: #7A6C4D; 
+  color: #fff; 
+  transform: translateX(-5px);
+}
+.media-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  background: #f0f0f0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #666;
+  font-weight: 600;
+}
+
+/* Loading & Empty */
+.loading {
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+  color: #C8A951;
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+  grid-column: 1 / -1;
+}
+.empty-icon {
+  font-size: 60px;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  overflow: auto;
+}
+.modal.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+.modal-content {
+  background: #fff;
+  margin: 20px;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideIn 0.3s ease;
+}
+.modal-close {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #888;
+  cursor: pointer;
+  background: #f0f0f0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.modal-close:hover {
+  background: #C8A951;
+  color: #fff;
+}
+.modal h3 {
+  color: #C8A951;
+  font-size: 26px;
+  margin-bottom: 20px;
+  padding-right: 50px;
+}
+.modal p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 20px;
+}
+.modal-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+.modal-media-grid img,
+.modal-media-grid video {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.modal-media-grid img:hover,
+.modal-media-grid video:hover {
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideIn {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Admin Button */
+.admin-section {
+  text-align: center;
+  padding: 40px 0;
+}
+#admin-btn { 
+  background: linear-gradient(135deg, #C8A951 0%, #a08840 100%);
+  color: #fff; 
+  border: none; 
+  padding: 15px 35px; 
+  border-radius: 12px; 
+  font-weight: 700; 
+  font-size: 16px;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer; 
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(200, 169, 81, 0.3);
+}
+#admin-btn:hover { 
+  background: linear-gradient(135deg, #7A6C4D 0%, #5d5339 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(122, 108, 77, 0.4);
+}
+
+/* Footer */
+footer { 
+  background: linear-gradient(135deg, #2B2B2B 0%, #1a1a1a 100%);
+  color: #fff; 
+  padding: 30px; 
+  margin-top: 60px;
+  text-align: center;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+}
+
+/* Firebase Status */
+.firebase-status {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  z-index: 9999;
+  display: none;
+}
+.firebase-status.show { display: block; }
+.firebase-status.connected { background: #28a745; }
+.firebase-status.error { background: #dc3545; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .logo-container {
+    order: -1;
+  }
+  header h1 { font-size: 22px; }
+  .section { padding: 40px 5%; }
+  .section h2 { font-size: 26px; }
+  .cards { grid-template-columns: 1fr; }
+  .modal-content {
+    padding: 20px;
+    margin: 10px;
+  }
+}
 </style>
 </head>
 <body>
 
+<!-- مؤشر حالة Firebase -->
+<div class="firebase-status" id="firebaseStatus">🔄 جاري الاتصال...</div>
+
+<!-- Modal لعرض التفاصيل -->
+<div class="modal" id="detailsModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal()">&times;</span>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
 <header>
-  <h1>كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات</h1>
-  <nav>
-    <a href="news.html">الأخبار</a>
-    <a href="masses.html">القداسات</a>
-    <a href="sermons.html">العظات</a>
-    <a href="gallery.html">معرض الصور</a>
-    <a href="services.html">الخدمات</a>
-  </nav>
+  <div class="header-content">
+    <div class="logo-container">
+      <div class="logo-placeholder" id="logoDisplay">⛪</div>
+    </div>
+    <div class="header-center">
+      <h1>⛪ كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات</h1>
+      <nav>
+        <a href="#news">📰 الأخبار</a>
+        <a href="#masses">🕊️ القداسات</a>
+        <a href="#sermons">📖 العظات</a>
+        <a href="#services">🤝 الخدمات</a>
+        <a href="#gallery">📸 معرض الصور</a>
+      </nav>
+    </div>
+  </div>
 </header>
 
-<!-- لمحة عن الأقسام -->
-<section class="section">
-  <h2>آخر الأخبار</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>خبر تجريبي</h3>
-      <p>ملخص الخبر يظهر هنا...</p>
-      <a href="news.html" class="view-more">عرض المزيد</a>
-    </div>
+<section class="section" id="news">
+  <h2>📰 آخر الأخبار</h2>
+  <div class="cards" id="news-cards">
+    <div class="loading">⏳ جاري التحميل...</div>
   </div>
 </section>
 
-<section class="section">
-  <h2>القداسات</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>قداس صباحي</h3>
-      <p>10:00 صباحًا</p>
-      <a href="masses.html" class="view-more">عرض المزيد</a>
-    </div>
+<section class="section" id="masses">
+  <h2>🕊️ القداسات</h2>
+  <div class="cards" id="masses-cards">
+    <div class="loading">⏳ جاري التحميل...</div>
   </div>
 </section>
 
-<section class="section">
-  <h2>العظات</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>عظة تجريبية</h3>
-      <p>ملخص العظة يظهر هنا...</p>
-      <a href="sermons.html" class="view-more">عرض المزيد</a>
-    </div>
+<section class="section" id="sermons">
+  <h2>📖 العظات</h2>
+  <div class="cards" id="sermons-cards">
+    <div class="loading">⏳ جاري التحميل...</div>
   </div>
 </section>
 
-<section class="section">
-  <h2>الخدمات</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>خدمة تجريبية</h3>
-      <p>ملخص الخدمة يظهر هنا...</p>
-      <a href="services.html" class="view-more">عرض المزيد</a>
-    </div>
+<section class="section" id="services">
+  <h2>🤝 الخدمات</h2>
+  <div class="cards" id="services-cards">
+    <div class="loading">⏳ جاري التحميل...</div>
   </div>
 </section>
 
-<section class="section">
-  <h2>معرض الصور</h2>
-  <div class="cards">
-    <div class="card">
-      <img src="https://via.placeholder.com/250" style="width:100%; border-radius:10px;">
-      <p>وصف الصورة هنا</p>
-      <a href="gallery.html" class="view-more">عرض المزيد</a>
-    </div>
+<section class="section" id="gallery">
+  <h2>📸 معرض الصور</h2>
+  <div class="cards" id="gallery-cards">
+    <div class="loading">⏳ جاري التحميل...</div>
   </div>
 </section>
 
-<!-- زر لوحة التحكم -->
-<section>
-  <button id="admin-btn">لوحة التحكم</button>
+<section class="admin-section">
+  <button id="admin-btn">🔐 لوحة التحكم</button>
 </section>
 
 <footer>
-  <p>© 2025 كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات</p>
+  <p>© 2025 كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات • جميع الحقوق محفوظة</p>
 </footer>
 
-<script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getFirestore, collection, getDocs, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCHpkIlf8A13cL6TLggr7-3u8FM-PxzfSY",
+  authDomain: "activitiescommittee-5b22c.firebaseapp.com",
+  projectId: "activitiescommittee-5b22c",
+  storageBucket: "activitiescommittee-5b22c.firebasestorage.app",
+  messagingSenderId: "378991885059",
+  appId: "1:378991885059:web:d8db039a6fc569fffb8736"
+};
+
+let app, db;
+let isFirebaseConnected = false;
+
+try {
+  app = initializeApp(firebaseConfig);
+  db = getFirestore(app);
+  isFirebaseConnected = true;
+  showFirebaseStatus('✅ متصل', 'connected');
+  console.log('✅ Firebase متصل بنجاح');
+} catch (error) {
+  console.error('❌ خطأ:', error);
+  showFirebaseStatus('❌ خطأ في الاتصال', 'error');
+}
+
+function showFirebaseStatus(message, type) {
+  const status = document.getElementById('firebaseStatus');
+  status.textContent = message;
+  status.className = `firebase-status show ${type}`;
+  setTimeout(() => status.classList.remove('show'), 3000);
+}
+
+async function getData(collectionName) {
+  if (!isFirebaseConnected) return [];
+
+  try {
+    const q = query(
+      collection(db, collectionName),
+      orderBy('createdAt', 'desc')
+    );
+    const snapshot = await getDocs(q);
+    return snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+  } catch (error) {
+    console.error(`❌ خطأ في ${collectionName}:`, error);
+    return [];
+  }
+}
+
+function renderCards(containerId, items, type) {
+  const container = document.getElementById(containerId);
+  
+  if (items.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <p>لا توجد ${getTypeName(type)} حالياً</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = items.map(item => {
+    const hasMedia = item.mediaUrls && item.mediaUrls.length > 0;
+    const mediaUrl = hasMedia ? item.mediaUrls[0] : '';
+    const isVideo = mediaUrl && (mediaUrl.includes('.mp4') || mediaUrl.includes('.webm') || mediaUrl.includes('video'));
+    const description = item.description || 'لا يوجد وصف';
+    const shortDesc = description.length > 120 ? description.substring(0, 120) + '...' : description;
+    
+    return `
+      <div class="card">
+        ${hasMedia ? 
+          (isVideo ? 
+            `<video class="card-media" src="${mediaUrl}" controls></video>` :
+            `<img class="card-media" src="${mediaUrl}" alt="${item.title}" loading="lazy">`) 
+          : 
+          `<div class="card-placeholder">📄</div>`
+        }
+        <div class="card-content">
+          <h3>${item.title}</h3>
+          <p>${shortDesc}</p>
+          ${item.createdAt ? `<div class="card-date">📅 ${formatDate(item.createdAt)}</div>` : ''}
+          <div class="card-footer">
+            <button class="view-details" onclick="showDetails('${item.id}', '${type}')">
+              👁️ عرض التفاصيل
+            </button>
+            ${hasMedia && item.mediaUrls.length > 1 ? 
+              `<span class="media-count">📸 ${item.mediaUrls.length} وسائط</span>` 
+              : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// حفظ البيانات للاستخدام في Modal
+window.allData = {};
+
+window.showDetails = function(itemId, type) {
+  const item = window.allData[type].find(i => i.id === itemId);
+  if (!item) return;
+  
+  const modal = document.getElementById('detailsModal');
+  const modalBody = document.getElementById('modalBody');
+  
+  let mediaHtml = '';
+  if (item.mediaUrls && item.mediaUrls.length > 0) {
+    mediaHtml = '<div class="modal-media-grid">';
+    item.mediaUrls.forEach(url => {
+      const isVideo = url.includes('.mp4') || url.includes('.webm') || url.includes('video');
+      if (isVideo) {
+        mediaHtml += `<video src="${url}" controls></video>`;
+      } else {
+        mediaHtml += `<img src="${url}" alt="صورة" onclick="window.open('${url}', '_blank')">`;
+      }
+    });
+    mediaHtml += '</div>';
+  }
+  
+  modalBody.innerHTML = `
+    <h3>${item.title}</h3>
+    ${item.description ? `<p>${item.description}</p>` : ''}
+    ${item.createdAt ? `<div class="card-date">📅 ${formatDate(item.createdAt)}</div>` : ''}
+    ${mediaHtml}
+  `;
+  
+  modal.classList.add('show');
+}
+
+window.closeModal = function() {
+  document.getElementById('detailsModal').classList.remove('show');
+}
+
+// إغلاق Modal عند الضغط خارجه
+window.onclick = function(event) {
+  const modal = document.getElementById('detailsModal');
+  if (event.target === modal) {
+    closeModal();
+  }
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const date = typeof dateStr === 'string' ? new Date(dateStr) : dateStr.toDate();
+  return date.toLocaleDateString('ar-EG', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+}
+
+function getTypeName(type) {
+  const names = {
+    news: 'أخبار',
+    masses: 'قداسات',
+    sermons: 'عظات',
+    services: 'خدمات',
+    gallery: 'صور'
+  };
+  return names[type] || 'عناصر';
+}
+
+async function loadAllSections() {
+  try {
+    const [news, masses, sermons, services, gallery] = await Promise.all([
+      getData('news'),
+      getData('masses'),
+      getData('sermons'),
+      getData('services'),
+      getData('gallery')
+    ]);
+
+    // حفظ البيانات
+    window.allData = { news, masses, sermons, services, gallery };
+
+    renderCards('news-cards', news, 'news');
+    renderCards('masses-cards', masses, 'masses');
+    renderCards('sermons-cards', sermons, 'sermons');
+    renderCards('services-cards', services, 'services');
+    renderCards('gallery-cards', gallery, 'gallery');
+  } catch (error) {
+    console.error('❌ خطأ:', error);
+  }
+}
+
 const adminPassword = "12345";
 document.getElementById('admin-btn').addEventListener('click', () => {
-  const pass = prompt("ادخل كلمة المرور للوصول للوحة التحكم:");
-  if(pass === adminPassword){
+  const pass = prompt("🔐 ادخل كلمة المرور:");
+  if (pass === adminPassword) {
     window.location.href = "dashboard.html";
-  } else { alert("كلمة المرور خاطئة!"); }
+  } else if (pass !== null) {
+    alert("❌ كلمة المرور خاطئة!");
+  }
 });
+
+window.addEventListener('DOMContentLoaded', loadAllSections);
+setInterval(loadAllSections, 5 * 60 * 1000);
+
+// تحميل اللوجو من localStorage
+const savedLogo = localStorage.getItem('churchLogo');
+const logoDisplay = document.getElementById('logoDisplay');
+if (savedLogo) {
+  logoDisplay.innerHTML = `<img src="${savedLogo}" alt="Logo" class="logo">`;
+}
 </script>
 
 </body>

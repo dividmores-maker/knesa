@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة التحكم - كنيسة مارجرجس بالكابلات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --gold: #C8A951;
+      --dark: #2B2B2B;
+      --bg: #F6F3EE;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Cairo", sans-serif;
+      background: var(--bg);
+      padding: 20px;
+      margin: 0;
+      color: var(--dark);
+    }
+    .dashboard {
+      max-width: 1200px;
+      margin: 30px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+    }
+    /* Header with Logo */
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .logo {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .logo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(200,169,81,0.3);
+    }
+    .logo-placeholder {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--gold) 0%, #a08840 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 35px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .logo-placeholder:hover {
+      transform: scale(1.05);
+    }
+    .dashboard h2 {
+      color: var(--dark);
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      flex: 1;
+      text-align: center;
+    }
+    .upload-logo-btn {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: "Cairo", sans-serif;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .upload-logo-btn:hover {
+      background: #7A6C4D;
+      transform: translateY(-2px);
+    }
+    #logoInput {
+      display: none;
+    }
+
+    .row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .col {
+      flex: 1 1 320px;
+      min-width: 280px;
+    }
+
+    label { 
+      display: block; 
+      margin: 12px 0 8px; 
+      font-weight: 600;
+      color: var(--dark);
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid #eee;
+      background: #fff;
+      font-size: 15px;
+      font-family: "Cairo", sans-serif;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(200,169,81,0.15);
+    }
+    textarea { 
+      min-height: 120px; 
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .file-input {
+      padding: 30px 20px;
+      border-radius: 10px;
+      border: 2px dashed #d0d0d0;
+      background: #fafafa;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #666;
+    }
+    .file-input:hover {
+      border-color: var(--gold);
+      background: #fff;
+    }
+    .file-input.dragover {
+      border-color: var(--gold);
+      background: #fffbf0;
+    }
+    .file-input input { display: none; }
+
+    .preview {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .preview-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .preview img, .preview video {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+    .preview-item .remove-btn {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #c00;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+    .preview-item .remove-btn:hover {
+      background: #fff;
+      transform: scale(1.1);
+    }
+
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+    button {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-family: "Cairo", sans-serif;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 15px;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    button:not(:disabled):hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 6px 20px rgba(200,169,81,0.3);
+    }
+    button.secondary {
+      background: transparent;
+      border: 2px solid #ddd;
+      color: var(--dark);
+      font-weight: 600;
+    }
+    button.secondary:not(:disabled):hover {
+      border-color: var(--gold);
+      background: #fafafa;
+    }
+
+    .hint { 
+      font-size: 13px; 
+      color: #888; 
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .success-message, .error-message {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .success-message.show, .error-message.show {
+      display: block;
+    }
+
+    /* قسم عرض المحتوى المحفوظ - محسّن */
+    .content-list {
+      margin-top: 50px;
+      padding-top: 30px;
+      border-top: 3px solid var(--gold);
+    }
+    .content-list h3 {
+      color: var(--dark);
+      margin-bottom: 25px;
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .content-item {
+      background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 2px solid #e0e0e0;
+      transition: all 0.3s ease;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .content-item:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 20px rgba(200,169,81,0.2);
+      transform: translateY(-2px);
+    }
+    
+    .content-item .post-number {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--gold);
+      color: white;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    
+    .content-item h4 {
+      margin: 0 50px 15px 0;
+      color: var(--dark);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .content-item p {
+      margin: 10px 0;
+      color: #555;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+    .content-item .date {
+      font-size: 14px;
+      color: #999;
+      margin: 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    
+    /* زرار الحذف - محسّن */
+    .content-item .delete-btn {
+      background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-family: "Cairo", sans-serif;
+      font-weight: 700;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(220, 53, 69, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .content-item .delete-btn:hover {
+      background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+    }
+    .content-item .delete-btn:active {
+      transform: translateY(0);
+    }
+    
+    /* عرض الوسائط - محسّن */
+    .content-item .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 10px;
+    }
+    .content-item .media-grid img,
+    .content-item .media-grid video {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .content-item .media-grid img:hover,
+    .content-item .media-grid video:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .no-content {
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+      font-size: 18px;
+      background: #fafafa;
+      border-radius: 10px;
+      border: 2px dashed #ddd;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 720px){
+      .dashboard {
+        padding: 20px;
+      }
+      .row { 
+        flex-direction: column; 
+      }
+      .actions { 
+        justify-content: center; 
+      }
+      button {
+        flex: 1;
+        min-width: 140px;
+      }
+      .content-item h4 {
+        font-size: 18px;
+        margin-right: 40px;
+      }
+      .content-item .post-number {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+      }
+      .content-item .media-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dashboard">
+    <div class="dashboard-header">
+      <div class="logo-container">
+        <div class="logo-placeholder" id="logoDisplay" onclick="document.getElementById('logoInput').click()">
+          ⛪
+        </div>
+        <button class="upload-logo-btn" onclick="document.getElementById('logoInput').click()">
+          📤 رفع لوجو
+        </button>
+        <input type="file" id="logoInput" accept="image/*">
+      </div>
+      <h2>📋 لوحة التحكم — كنيسة مارجرجس بالكابلات</h2>
+    </div>
+
+    <div class="success-message" id="successMsg"></div>
+    <div class="error-message" id="errorMsg"></div>
+
+    <div class="row">
+      <div class="col">
+        <label>اختر القسم *</label>
+        <select id="collection">
+          <option value="news">الأخبار</option>
+          <option value="masses">القداسات</option>
+          <option value="sermons">العظات</option>
+          <option value="services">الخدمات</option>
+          <option value="gallery">معرض الصور</option>
+        </select>
+
+        <label>العنوان *</label>
+        <input type="text" id="title" placeholder="ضع عنوان المحتوى">
+
+        <label>الوصف</label>
+        <textarea id="desc" placeholder="أدخل وصف أو تفاصيل المحتوى"></textarea>
+      </div>
+
+      <div class="col">
+        <label>رفع وسائط (صور أو فيديو)</label>
+
+        <div class="file-input" id="fileDrop">
+          <div style="font-size: 40px; margin-bottom: 10px;">📁</div>
+          اضغط أو اسحب الملفات هنا
+          <input type="file" id="media" multiple accept="image/*,video/*">
+        </div>
+
+        <div class="hint">يمكنك رفع صور متعددة أو فيديو. إذا لم ترفع وسائط سيُحفظ المحتوى كنصي فقط.</div>
+
+        <div class="preview" id="preview"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="saveBtn">💾 إضافة المحتوى</button>
+      <button class="secondary" id="clearBtn">🗑️ مسح الحقول</button>
+    </div>
+
+    <!-- قسم عرض المحتوى المحفوظ -->
+    <div class="content-list">
+      <h3>📝 المنشورات المحفوظة</h3>
+      <div id="contentDisplay">
+        <div class="loading">⏳ جاري تحميل المنشورات...</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getFirestore, collection, addDoc, getDocs, query, orderBy, deleteDoc, doc, Timestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+    import { getStorage, ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCHpkIlf8A13cL6TLggr7-3u8FM-PxzfSY",
+      authDomain: "activitiescommittee-5b22c.firebaseapp.com",
+      projectId: "activitiescommittee-5b22c",
+      storageBucket: "activitiescommittee-5b22c.firebasestorage.app",
+      messagingSenderId: "378991885059",
+      appId: "1:378991885059:web:d8db039a6fc569fffb8736"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    const mediaInput = document.getElementById('media');
+    const preview = document.getElementById('preview');
+    const fileDrop = document.getElementById('fileDrop');
+    const saveBtn = document.getElementById('saveBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const successMsg = document.getElementById('successMsg');
+    const errorMsg = document.getElementById('errorMsg');
+    const collectionSelect = document.getElementById('collection');
+    const contentDisplay = document.getElementById('contentDisplay');
+
+    let selectedFiles = [];
+    let currentLogo = null;
+
+    // إدارة اللوجو
+    const logoInput = document.getElementById('logoInput');
+    const logoDisplay = document.getElementById('logoDisplay');
+
+    // تحميل اللوجو المحفوظ
+    const savedLogo = localStorage.getItem('churchLogo');
+    if (savedLogo) {
+      displayLogo(savedLogo);
+    }
+
+    logoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const logoUrl = event.target.result;
+          displayLogo(logoUrl);
+          localStorage.setItem('churchLogo', logoUrl);
+          showSuccess('✅ تم رفع اللوجو بنجاح!');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    function displayLogo(logoUrl) {
+      logoDisplay.innerHTML = `<img src="${logoUrl}" alt="Logo" class="logo">`;
+      currentLogo = logoUrl;
+    }
+
+    function showSuccess(msg) {
+      successMsg.textContent = msg;
+      successMsg.classList.add('show');
+      errorMsg.classList.remove('show');
+      setTimeout(() => successMsg.classList.remove('show'), 5000);
+    }
+
+    function showError(msg) {
+      errorMsg.textContent = msg;
+      errorMsg.classList.add('show');
+      successMsg.classList.remove('show');
+    }
+
+    fileDrop.addEventListener('click', () => mediaInput.click());
+    
+    fileDrop.addEventListener('dragover', (e) => { 
+      e.preventDefault(); 
+      fileDrop.classList.add('dragover');
+    });
+    
+    fileDrop.addEventListener('dragleave', () => {
+      fileDrop.classList.remove('dragover');
+    });
+    
+    fileDrop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileDrop.classList.remove('dragover');
+      
+      if (e.dataTransfer?.files) {
+        const dt = new DataTransfer();
+        Array.from(e.dataTransfer.files).forEach(file => dt.items.add(file));
+        mediaInput.files = dt.files;
+        updateSelectedFiles();
+      }
+    });
+
+    mediaInput.addEventListener('change', updateSelectedFiles);
+
+    function updateSelectedFiles() {
+      selectedFiles = Array.from(mediaInput.files || []);
+      showPreview();
+    }
+
+    function showPreview() {
+      preview.innerHTML = '';
+      
+      selectedFiles.forEach((file, index) => {
+        const url = URL.createObjectURL(file);
+        const item = document.createElement('div');
+        item.className = 'preview-item';
+        
+        if (file.type.startsWith('video')) {
+          item.innerHTML = `
+            <video src="${url}" controls></video>
+            <button class="remove-btn" data-index="${index}">✕</button>
+          `;
+        } else {
+          item.innerHTML = `
+            <img src="${url}" alt="معاينة">
+            <button class="remove-btn" data-index="${index}">✕</button>
+          `;
+        }
+        
+        preview.appendChild(item);
+      });
+
+      document.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const index = parseInt(btn.dataset.index);
+          removeFile(index);
+        });
+      });
+    }
+
+    function removeFile(index) {
+      selectedFiles.splice(index, 1);
+      const dt = new DataTransfer();
+      selectedFiles.forEach(file => dt.items.add(file));
+      mediaInput.files = dt.files;
+      showPreview();
+    }
+
+    clearBtn.addEventListener('click', () => {
+      document.getElementById('title').value = '';
+      document.getElementById('desc').value = '';
+      mediaInput.value = '';
+      selectedFiles = [];
+      preview.innerHTML = '';
+      successMsg.classList.remove('show');
+      errorMsg.classList.remove('show');
+    });
+
+    async function uploadMedia(files) {
+      const urls = [];
+      for (const file of files) {
+        const timestamp = Date.now();
+        const fileName = `${timestamp}_${file.name}`;
+        const storageRef = ref(storage, `media/${fileName}`);
+        
+        await uploadBytes(storageRef, file);
+        const url = await getDownloadURL(storageRef);
+        urls.push(url);
+      }
+      return urls;
+    }
+
+    saveBtn.addEventListener('click', async () => {
+      const collectionName = collectionSelect.value;
+      const title = document.getElementById('title').value.trim();
+      const description = document.getElementById('desc').value.trim();
+
+      if (!title) { 
+        showError('⚠️ يجب كتابة العنوان أولاً');
+        return; 
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = '⏳ جاري الحفظ...';
+
+      try {
+        let mediaUrls = [];
+        
+        if (selectedFiles.length > 0) {
+          mediaUrls = await uploadMedia(selectedFiles);
+        }
+        
+        await addDoc(collection(db, collectionName), {
+          title,
+          description,
+          mediaUrls,
+          createdAt: Timestamp.now()
+        });
+        
+        showSuccess('✅ تم إضافة المحتوى بنجاح!');
+        
+        await loadContent();
+        
+        setTimeout(() => {
+          clearBtn.click();
+        }, 1000);
+        
+      } catch (err) {
+        console.error('خطأ في الحفظ:', err);
+        showError('❌ حدث خطأ أثناء الحفظ: ' + err.message);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = '💾 إضافة المحتوى';
+      }
+    });
+
+    async function loadContent() {
+      const collectionName = collectionSelect.value;
+      
+      contentDisplay.innerHTML = '<div class="loading">⏳ جاري تحميل المنشورات...</div>';
+      
+      try {
+        const q = query(
+          collection(db, collectionName),
+          orderBy('createdAt', 'desc')
+        );
+        
+        const querySnapshot = await getDocs(q);
+        
+        if (querySnapshot.empty) {
+          contentDisplay.innerHTML = '<div class="no-content">📭 لا يوجد منشورات محفوظة في هذا القسم بعد</div>';
+          return;
+        }
+        
+        contentDisplay.innerHTML = '';
+        let postNumber = 1;
+        
+        querySnapshot.forEach((docSnapshot) => {
+          const data = docSnapshot.data();
+          const item = window.document.createElement('div');
+          item.className = 'content-item';
+          
+          const dateStr = data.createdAt?.toDate ? 
+            data.createdAt.toDate().toLocaleString('ar-EG', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            }) : 
+            'تاريخ غير محدد';
+          
+          let mediaHtml = '';
+          if (data.mediaUrls && data.mediaUrls.length > 0) {
+            mediaHtml = '<div class="media-grid">';
+            data.mediaUrls.forEach(url => {
+              const isVideo = url.includes('video') || url.match(/\.(mp4|webm|ogg)$/i);
+              if (isVideo) {
+                mediaHtml += `<video src="${url}" controls></video>`;
+              } else {
+                mediaHtml += `<img src="${url}" alt="صورة" onclick="window.open('${url}', '_blank')">`;
+              }
+            });
+            mediaHtml += '</div>';
+          }
+          
+          item.innerHTML = `
+            <div class="post-number">${postNumber}</div>
+            <h4>${data.title}</h4>
+            ${data.description ? `<p>${data.description}</p>` : ''}
+            ${mediaHtml}
+            <div class="date">📅 ${dateStr}</div>
+            <button class="delete-btn" data-id="${docSnapshot.id}">
+              🗑️ حذف المنشور
+            </button>
+          `;
+          
+          contentDisplay.appendChild(item);
+          postNumber++;
+        });
+        
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const docId = btn.dataset.id;
+            await deleteContent(collectionName, docId);
+          });
+        });
+        
+      } catch (err) {
+        console.error('خطأ في تحميل المحتوى:', err);
+        contentDisplay.innerHTML = '<div class="no-content">❌ حدث خطأ أثناء تحميل المنشورات</div>';
+      }
+    }
+
+    async function deleteContent(collectionName, docId) {
+      if (!confirm('⚠️ هل أنت متأكد من حذف هذا المنشور نهائياً؟\n\nلن تتمكن من استعادته بعد الحذف!')) {
+        return;
+      }
+      
+      try {
+        await deleteDoc(doc(db, collectionName, docId));
+        showSuccess('✅ تم حذف المنشور بنجاح!');
+        await loadContent();
+      } catch (err) {
+        console.error('خطأ في الحذف:', err);
+        showError('❌ حدث خطأ أثناء الحذف: ' + err.message);
+      }
+    }
+
+    collectionSelect.addEventListener('change', loadContent);
+
+    loadContent();
+  </script>
+</body>
+</html>

@@ -3,48 +3,655 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>القداسات</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>القداسات - كنيسة مارجرجس بالكابلات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: 'Cairo', sans-serif; 
+      background: #F6F3EE; 
+      color: #2B2B2B;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header { 
+      background: linear-gradient(135deg, #2B2B2B 0%, #3d3d3d 100%);
+      color: #fff; 
+      padding: 25px 5%; 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    header h1 { 
+      color: #C8A951; 
+      font-weight: 700; 
+      font-size: 28px; 
+      margin-bottom: 15px;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    nav { 
+      display: flex; 
+      justify-content: center; 
+      flex-wrap: wrap; 
+      gap: 15px; 
+    }
+    nav a { 
+      color: #fff; 
+      text-decoration: none; 
+      font-weight: 600; 
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    nav a:hover, nav a.active { 
+      background: #C8A951; 
+      color: #2B2B2B;
+      transform: translateY(-2px);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 60px 8%;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .page-header h2 {
+      color: #2B2B2B;
+      font-size: 36px;
+      margin-bottom: 15px;
+      border-bottom: 4px solid #C8A951;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+    .page-header p {
+      color: #666;
+      font-size: 18px;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+
+    /* Masses Grid */
+    .masses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    /* Mass Card */
+    .mass-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      transition: all 0.3s ease;
+      text-align: right;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .mass-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    }
+
+    /* Card Media */
+    .card-media {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #C8A951 0%, #a08840 100%);
+      display: block;
+    }
+    .card-placeholder {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(135deg, #C8A951 0%, #a08840 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* Card Content */
+    .card-content {
+      padding: 25px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .mass-card h3 {
+      color: #C8A951;
+      font-size: 24px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .mass-icon {
+      font-size: 28px;
+    }
+    .mass-card p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+    .mass-time {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #C8A951;
+      font-weight: 600;
+      font-size: 18px;
+      margin: 15px 0;
+      padding: 12px;
+      background: #fffbf0;
+      border-radius: 8px;
+    }
+    .mass-date {
+      font-size: 14px;
+      color: #888;
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Card Footer */
+    .card-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 2px solid #f0f0f0;
+    }
+    .view-details {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: #C8A951;
+      color: #2B2B2B;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+    .view-details:hover {
+      background: #7A6C4D;
+      color: #fff;
+      transform: translateX(-5px);
+    }
+    .media-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 12px;
+      background: #f0f0f0;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #666;
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      overflow: auto;
+    }
+    .modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+    .modal-content {
+      background: #fff;
+      margin: 20px;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 800px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      animation: slideIn 0.3s ease;
+    }
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #888;
+      cursor: pointer;
+      background: #f0f0f0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    .modal-close:hover {
+      background: #C8A951;
+      color: #fff;
+    }
+    .modal h3 {
+      color: #C8A951;
+      font-size: 26px;
+      margin-bottom: 20px;
+      padding-right: 50px;
+    }
+    .modal p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .modal-media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .modal-media-grid img,
+    .modal-media-grid video {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .modal-media-grid img:hover,
+    .modal-media-grid video:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideIn {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Loading & Empty States */
+    .loading {
+      text-align: center;
+      padding: 80px 20px;
+      font-size: 20px;
+      color: #C8A951;
+      font-weight: 600;
+      grid-column: 1 / -1;
+    }
+    .loading-spinner {
+      font-size: 50px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: #999;
+      grid-column: 1 / -1;
+    }
+    .empty-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+    .empty-state h3 {
+      font-size: 24px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    /* Firebase Status */
+    .firebase-status {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.8);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      z-index: 9999;
+      display: none;
+    }
+    .firebase-status.show { display: block; }
+    .firebase-status.connected { background: #28a745; }
+    .firebase-status.error { background: #dc3545; }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #2B2B2B 0%, #1a1a1a 100%);
+      color: #fff;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+      margin-top: auto;
+    }
+    footer p {
+      margin-bottom: 15px;
+      opacity: 0.9;
+    }
+    .admin-link {
+      display: inline-block;
+      background: #C8A951;
+      color: #2B2B2B;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .admin-link:hover {
+      background: #7A6C4D;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 { font-size: 22px; }
+      .page-header h2 { font-size: 28px; }
+      main { padding: 40px 5%; }
+      .masses-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+      .modal-content {
+        padding: 20px;
+        margin: 10px;
+      }
+    }
+  </style>
 </head>
 <body>
 
+<!-- مؤشر حالة Firebase -->
+<div class="firebase-status" id="firebaseStatus">🔄 جاري الاتصال...</div>
+
+<!-- Modal لعرض التفاصيل -->
+<div class="modal" id="detailsModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal()">&times;</span>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
 <header>
   <div class="container">
-    <h1>كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات</h1>
+    <h1>⛪ كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات</h1>
     <nav>
-      <a href="index.html">الرئيسية</a>
-      <a href="about.html">عن الكنيسة</a>
-      <a href="masses.html">القداسات</a>
-      <a href="sermons.html">العظات</a>
-      <a href="gallery.html">معرض الصور</a>
-      <a href="contact.html">تواصل معنا</a>
+      <a href="index.html">🏠 الرئيسية</a>
+      <a href="about.html">ℹ️ عن الكنيسة</a>
+      <a href="masses.html" class="active">🕊️ القداسات</a>
+      <a href="sermons.html">📖 العظات</a>
+      <a href="gallery.html">📸 معرض الصور</a>
+      <a href="contact.html">📞 تواصل معنا</a>
     </nav>
   </div>
 </header>
 
-<section class="section">
-  <h2>مواعيد القداسات</h2>
-  <div class="news-cards">
-    <div class="news-card">
-      <h3>قداس الجمعة</h3>
-      <p>من ٦:٠٠ ص حتى ٨:٠٠ ص</p>
-    </div>
-    <div class="news-card">
-      <h3>قداس الأحد</h3>
-      <p>من ٧:٠٠ ص حتى ٩:٣٠ ص</p>
-    </div>
-    <div class="news-card">
-      <h3>قداس الأعياد</h3>
-      <p>حسب جدول الأعياد الكنسية الرسمية</p>
+<main>
+  <div class="page-header">
+    <h2>🕊️ مواعيد القداسات</h2>
+    <p>مواعيد القداسات الإلهية والاحتفالات الكنسية في كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات</p>
+  </div>
+
+  <div class="masses-grid" id="massesContainer">
+    <div class="loading">
+      <div class="loading-spinner">⏳</div>
+      <p>جاري تحميل مواعيد القداسات...</p>
     </div>
   </div>
-</section>
+</main>
 
 <footer>
-  <p>© 2025 كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات</p>
-  <a href="dashboard.html" class="admin-link">لوحة التحكم</a>
+  <p>© 2025 كنيسة السيدة العذراء والشهيد مارجرجس بالكابلات • جميع الحقوق محفوظة</p>
+  <a href="#" onclick="checkAdminAccess(event)" class="admin-link">🔐 لوحة التحكم</a>
 </footer>
 
-<script src="js/main.js"></script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getFirestore, collection, getDocs, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCHpkIlf8A13cL6TLggr7-3u8FM-PxzfSY",
+  authDomain: "activitiescommittee-5b22c.firebaseapp.com",
+  projectId: "activitiescommittee-5b22c",
+  storageBucket: "activitiescommittee-5b22c.firebasestorage.app",
+  messagingSenderId: "378991885059",
+  appId: "1:378991885059:web:d8db039a6fc569fffb8736"
+};
+
+let app, db;
+let isFirebaseConnected = false;
+
+try {
+  app = initializeApp(firebaseConfig);
+  db = getFirestore(app);
+  isFirebaseConnected = true;
+  showFirebaseStatus('✅ متصل', 'connected');
+} catch (error) {
+  console.error('❌ خطأ:', error);
+  showFirebaseStatus('❌ خطأ في الاتصال', 'error');
+}
+
+function showFirebaseStatus(message, type) {
+  const status = document.getElementById('firebaseStatus');
+  status.textContent = message;
+  status.className = `firebase-status show ${type}`;
+  setTimeout(() => status.classList.remove('show'), 3000);
+}
+
+// حفظ البيانات للاستخدام في Modal
+window.allMasses = [];
+
+async function loadMasses() {
+  const container = document.getElementById('massesContainer');
+
+  try {
+    let masses = [];
+
+    if (isFirebaseConnected) {
+      const q = query(collection(db, 'masses'), orderBy('createdAt', 'desc'));
+      const snapshot = await getDocs(q);
+      masses = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+    }
+
+    window.allMasses = masses;
+
+    if (masses.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">🕊️</div>
+          <h3>لا توجد قداسات محفوظة</h3>
+          <p>سيتم إضافة مواعيد القداسات من لوحة التحكم</p>
+        </div>
+      `;
+    } else {
+      container.innerHTML = masses.map(mass => renderMassCard(mass)).join('');
+    }
+
+  } catch (error) {
+    console.error('❌ خطأ:', error);
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">⚠️</div>
+        <h3>حدث خطأ في تحميل البيانات</h3>
+        <p>يرجى المحاولة مرة أخرى</p>
+      </div>
+    `;
+  }
+}
+
+function renderMassCard(mass) {
+  const hasMedia = mass.mediaUrls && mass.mediaUrls.length > 0;
+  const mediaUrl = hasMedia ? mass.mediaUrls[0] : '';
+  const isVideo = mediaUrl && (mediaUrl.includes('.mp4') || mediaUrl.includes('.webm') || mediaUrl.includes('video'));
+  const description = mass.description || 'لا يوجد وصف';
+  const shortDesc = description.length > 100 ? description.substring(0, 100) + '...' : description;
+
+  return `
+    <div class="mass-card">
+      ${hasMedia ? 
+        (isVideo ? 
+          `<video class="card-media" src="${mediaUrl}" controls></video>` :
+          `<img class="card-media" src="${mediaUrl}" alt="${mass.title}" loading="lazy">`) 
+        : 
+        `<div class="card-placeholder">🕊️</div>`
+      }
+      
+      <div class="card-content">
+        <h3>
+          <span class="mass-icon">⛪</span>
+          ${mass.title}
+        </h3>
+        <p>${shortDesc}</p>
+        
+        ${mass.time ? `
+          <div class="mass-time">
+            <span>🕐</span>
+            <span>${mass.time}</span>
+          </div>
+        ` : ''}
+        
+        ${mass.createdAt ? `
+          <div class="mass-date">
+            📅 ${formatDate(mass.createdAt)}
+          </div>
+        ` : ''}
+        
+        <div class="card-footer">
+          <button class="view-details" onclick="showDetails('${mass.id}')">
+            👁️ عرض التفاصيل
+          </button>
+          ${hasMedia && mass.mediaUrls.length > 1 ? 
+            `<span class="media-count">📸 ${mass.mediaUrls.length} وسائط</span>` 
+            : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+window.showDetails = function(massId) {
+  const mass = window.allMasses.find(m => m.id === massId);
+  if (!mass) return;
+  
+  const modal = document.getElementById('detailsModal');
+  const modalBody = document.getElementById('modalBody');
+  
+  let mediaHtml = '';
+  if (mass.mediaUrls && mass.mediaUrls.length > 0) {
+    mediaHtml = '<div class="modal-media-grid">';
+    mass.mediaUrls.forEach(url => {
+      const isVideo = url.includes('.mp4') || url.includes('.webm') || url.includes('video');
+      if (isVideo) {
+        mediaHtml += `<video src="${url}" controls></video>`;
+      } else {
+        mediaHtml += `<img src="${url}" alt="صورة" onclick="window.open('${url}', '_blank')">`;
+      }
+    });
+    mediaHtml += '</div>';
+  }
+  
+  modalBody.innerHTML = `
+    <h3>🕊️ ${mass.title}</h3>
+    ${mass.time ? `<div class="mass-time"><span>🕐</span><span>${mass.time}</span></div>` : ''}
+    ${mass.description ? `<p>${mass.description}</p>` : ''}
+    ${mass.createdAt ? `<div class="mass-date">📅 ${formatDate(mass.createdAt)}</div>` : ''}
+    ${mediaHtml}
+  `;
+  
+  modal.classList.add('show');
+}
+
+window.closeModal = function() {
+  document.getElementById('detailsModal').classList.remove('show');
+}
+
+window.onclick = function(event) {
+  const modal = document.getElementById('detailsModal');
+  if (event.target === modal) {
+    closeModal();
+  }
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const date = typeof dateStr === 'string' ? new Date(dateStr) : dateStr.toDate();
+  return date.toLocaleDateString('ar-EG', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+}
+
+window.checkAdminAccess = function(event) {
+  event.preventDefault();
+  const password = prompt("🔐 ادخل كلمة المرور:");
+  if (password === "12345") {
+    window.location.href = "dashboard.html";
+  } else if (password !== null) {
+    alert("❌ كلمة المرور خاطئة!");
+  }
+};
+
+window.addEventListener('DOMContentLoaded', loadMasses);
+setInterval(loadMasses, 5 * 60 * 1000);
+</script>
+
 </body>
 </html>
